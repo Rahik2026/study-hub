@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Study Hub</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<div id="app">
+
+  
+  <div id="authView" class="view active">
+    <div class="authBox">
+      <h1>Study Hub</h1>
+      <p>Login or Create Account</p>
+
+      <input id="email" placeholder="Email"/>
+      <input id="password" type="password" placeholder="Password"/>
+
+      <button onclick="signup()">Sign Up</button>
+      <button onclick="login()">Login</button>
+    </div>
+  </div>
+
+ 
+  <div id="mainView" class="view">
+
+    <div class="sidebar">
+      <h2>Study Hub</h2>
+      <button onclick="show('dashboard')">Dashboard</button>
+      <button onclick="show('homework')">Homework</button>
+      <button onclick="show('notes')">Notes</button>
+      <button onclick="show('exams')">Exams</button>
+      <button onclick="show('community')">Community</button>
+      <button onclick="logout()">Logout</button>
+    </div>
+
+    <div class="content">
+
+      <div id="dashboard" class="page active">
+        <h2>Dashboard</h2>
+        <div id="dashData"></div>
+      </div>
+
+      <div id="homework" class="page">
+        <h2>Homework</h2>
+        <input id="hwText" placeholder="Homework title"/>
+        <button onclick="addHomework()">Add</button>
+        <div id="hwList"></div>
+      </div>
+
+      <div id="notes" class="page">
+        <h2>Notes</h2>
+        <input id="noteText" placeholder="Note"/>
+        <button onclick="addNote()">Save</button>
+        <div id="noteList"></div>
+      </div>
+
+      <div id="exams" class="page">
+        <h2>Exams</h2>
+        <input id="examText" placeholder="Exam name"/>
+        <button onclick="addExam()">Add</button>
+        <div id="examList"></div>
+      </div>
+
+      <div id="community" class="page">
+        <h2>Community</h2>
+        <input id="postText" placeholder="Write post"/>
+        <button onclick="addPost()">Post</button>
+        <div id="postList"></div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script type="module" src="firebase.js"></script>
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
